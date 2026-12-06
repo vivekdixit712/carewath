@@ -1,0 +1,2063 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Carewath Society | Official NGO Donation Portal</title>
+  <style>
+    :root {
+      --primary: #065f46;
+      --primary-mid: #059669;
+      --primary-light: #ecfdf5;
+      --primary-border: #a7f3d0;
+      --gold: #d97706;
+      --gold-light: #fef3c7;
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --text-main: #0f172a;
+      --text-muted: #475569;
+      --border: #e2e8f0;
+      --danger: #dc2626;
+      --radius-lg: 18px;
+      --radius-md: 12px;
+      --radius-sm: 8px;
+      --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.08);
+      --shadow-md: 0 10px 25px -5px rgba(15, 23, 42, 0.08);
+      --shadow-lg: 0 20px 35px -10px rgba(6, 95, 70, 0.18);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text-main);
+      line-height: 1.5;
+    }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      overflow-x: hidden;
+    }
+
+    /* Header */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+      padding: 14px 20px;
+    }
+
+    .nav-container {
+      max-width: 1120px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .brand-logo {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--primary), var(--primary-mid));
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 12px rgba(6, 95, 70, 0.25);
+      flex-shrink: 0;
+    }
+
+    .brand-title {
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: var(--primary);
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+    }
+
+    .brand-sub {
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: var(--gold);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .gateway-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: var(--primary-light);
+      color: var(--primary);
+      border: 1px solid var(--primary-border);
+    }
+
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--primary-mid);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--primary), var(--primary-mid));
+      color: #fff;
+      border: none;
+      padding: 10px 18px;
+      border-radius: var(--radius-md);
+      font-weight: 700;
+      font-size: 0.9rem;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 6px 16px rgba(6, 95, 70, 0.25);
+    }
+
+    .btn-primary:active {
+      transform: translateY(0);
+    }
+
+    /* Hero Section */
+    .hero {
+      background: linear-gradient(135deg, #043927 0%, #065f46 55%, #047857 100%);
+      color: #fff;
+      padding: 44px 20px 56px;
+      position: relative;
+    }
+
+    .hero-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1.25fr 0.95fr;
+      gap: 32px;
+      align-items: center;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: #fde68a;
+      margin-bottom: 16px;
+    }
+
+    .hero h1 {
+      font-size: clamp(1.85rem, 3.8vw, 2.75rem);
+      font-weight: 800;
+      line-height: 1.15;
+      margin-bottom: 14px;
+      letter-spacing: -0.02em;
+    }
+
+    .hero p {
+      color: #d1fae5;
+      font-size: 1rem;
+      max-width: 560px;
+      margin-bottom: 24px;
+    }
+
+    .impact-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+    }
+
+    .impact-card {
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: var(--radius-md);
+      padding: 14px;
+    }
+
+    .impact-num {
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: #fbbf24;
+      display: block;
+    }
+
+    .impact-label {
+      font-size: 0.76rem;
+      color: #ecfdf5;
+      font-weight: 500;
+    }
+
+    /* Campaign Goal Card */
+    .goal-card {
+      background: var(--surface);
+      color: var(--text-main);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      box-shadow: var(--shadow-lg);
+    }
+
+    .goal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+
+    .goal-tag {
+      background: var(--gold-light);
+      color: #92400e;
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    .goal-amounts {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .raised-val {
+      font-size: 1.7rem;
+      font-weight: 800;
+      color: var(--primary);
+    }
+
+    .target-val {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 12px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 12px;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--primary-mid), #f59e0b);
+      border-radius: 999px;
+      width: 0%;
+      transition: width 0.5s ease;
+    }
+
+    .goal-meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    /* Main Content Layout */
+    .main-wrap {
+      max-width: 1120px;
+      width: 100%;
+      margin: -24px auto 48px;
+      padding: 0 20px;
+      display: grid;
+      grid-template-columns: 1.45fr 0.85fr;
+      gap: 24px;
+      position: relative;
+      z-index: 10;
+    }
+
+    .card {
+      background: var(--surface);
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--border);
+      padding: 26px;
+      box-shadow: var(--shadow-md);
+    }
+
+    .section-title {
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: var(--text-main);
+      margin-bottom: 4px;
+    }
+
+    .section-sub {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      margin-bottom: 20px;
+    }
+
+    .step-label {
+      display: block;
+      font-size: 0.82rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--primary);
+      margin-bottom: 10px;
+    }
+
+    /* Cause Selection Grid */
+    .cause-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-bottom: 22px;
+    }
+
+    .cause-btn {
+      text-align: left;
+      background: #fff;
+      border: 2px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 12px 14px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .cause-btn:hover {
+      border-color: var(--primary-mid);
+      background: #f0fdf4;
+    }
+
+    .cause-btn.active {
+      border-color: var(--primary);
+      background: var(--primary-light);
+      box-shadow: 0 0 0 3px rgba(5, 150, 105, 0.12);
+    }
+
+    .cause-name {
+      font-weight: 700;
+      font-size: 0.92rem;
+      color: var(--text-main);
+    }
+
+    .cause-desc {
+      font-size: 0.76rem;
+      color: var(--text-muted);
+    }
+
+    /* Frequency Toggle */
+    .freq-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .freq-toggle {
+      display: inline-flex;
+      background: #f1f5f9;
+      padding: 4px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border);
+    }
+
+    .freq-btn {
+      border: none;
+      background: transparent;
+      padding: 7px 16px;
+      border-radius: 9px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .freq-btn.active {
+      background: var(--surface);
+      color: var(--primary);
+      box-shadow: var(--shadow-sm);
+    }
+
+    /* Amount Presets */
+    .amount-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .amt-btn {
+      background: #fff;
+      border: 2px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 11px 6px;
+      font-weight: 800;
+      font-size: 0.92rem;
+      color: var(--text-main);
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .amt-btn:hover {
+      border-color: var(--primary-mid);
+    }
+
+    .amt-btn.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+    }
+
+    .input-group {
+      margin-bottom: 14px;
+    }
+
+    .input-label {
+      display: block;
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--text-main);
+      margin-bottom: 5px;
+    }
+
+    .req {
+      color: var(--danger);
+    }
+
+    .form-input {
+      width: 100%;
+      padding: 11px 14px;
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-md);
+      font-size: 0.95rem;
+      font-family: inherit;
+      color: var(--text-main);
+      background: #fff;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .form-input:focus {
+      outline: none;
+      border-color: var(--primary-mid);
+      box-shadow: 0 0 0 3px rgba(5, 150, 105, 0.14);
+    }
+
+    .prefix-wrap {
+      display: flex;
+      align-items: stretch;
+    }
+
+    .prefix-box {
+      background: #f1f5f9;
+      border: 1.5px solid var(--border);
+      border-right: none;
+      border-radius: var(--radius-md) 0 0 var(--radius-md);
+      padding: 0 13px;
+      display: flex;
+      align-items: center;
+      font-weight: 700;
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    .prefix-wrap .form-input {
+      border-radius: 0 var(--radius-md) var(--radius-md) 0;
+    }
+
+    .form-grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    /* Payment Tabs */
+    .pay-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .pay-tab-btn {
+      border: 2px solid var(--border);
+      background: #fff;
+      border-radius: var(--radius-md);
+      padding: 12px;
+      text-align: left;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .pay-tab-btn.active {
+      border-color: var(--primary);
+      background: var(--primary-light);
+    }
+
+    .pay-tab-title {
+      display: block;
+      font-weight: 800;
+      font-size: 0.9rem;
+      color: var(--text-main);
+    }
+
+    .pay-tab-sub {
+      display: block;
+      font-size: 0.75rem;
+      color: var(--text-muted);
+    }
+
+    .pay-panel {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 16px;
+      margin-bottom: 18px;
+    }
+
+    .upi-box {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+
+    .upi-id-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: #fff;
+      border: 1px solid var(--border);
+      padding: 8px 12px;
+      border-radius: var(--radius-sm);
+      margin-top: 6px;
+    }
+
+    .btn-secondary {
+      background: #fff;
+      color: var(--text-main);
+      border: 1.5px solid var(--border);
+      padding: 8px 14px;
+      border-radius: var(--radius-sm);
+      font-weight: 700;
+      font-size: 0.82rem;
+      cursor: pointer;
+      transition: background 0.15s ease;
+    }
+
+    .btn-secondary:hover {
+      background: #f1f5f9;
+    }
+
+    .btn-submit-donate {
+      width: 100%;
+      padding: 15px 20px;
+      font-size: 1.05rem;
+      border-radius: var(--radius-md);
+      background: linear-gradient(135deg, #d97706, #b45309);
+      box-shadow: 0 8px 20px rgba(217, 119, 6, 0.28);
+    }
+
+    .btn-submit-donate:hover {
+      box-shadow: 0 10px 24px rgba(217, 119, 6, 0.36);
+    }
+
+    /* Sidebar Summary & Live Donors */
+    .sidebar-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .summary-row {
+      display: flex;
+      justify-content: space-between;
+      padding: 9px 0;
+      border-bottom: 1px dashed var(--border);
+      font-size: 0.88rem;
+    }
+
+    .summary-row:last-of-type {
+      border-bottom: none;
+    }
+
+    .summary-total {
+      background: var(--primary-light);
+      border: 1px solid var(--primary-border);
+      border-radius: var(--radius-md);
+      padding: 12px 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 10px;
+      font-weight: 800;
+      color: var(--primary);
+      font-size: 1.05rem;
+    }
+
+    .donor-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      max-height: 360px;
+      overflow-y: auto;
+    }
+
+    .donor-item {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 11px 12px;
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+    }
+
+    .donor-avatar {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: var(--primary-light);
+      color: var(--primary);
+      font-weight: 800;
+      font-size: 0.82rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .donor-info {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .donor-name {
+      font-weight: 700;
+      font-size: 0.88rem;
+      color: var(--text-main);
+    }
+
+    .donor-meta {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+    }
+
+    .donor-amt {
+      font-weight: 800;
+      font-size: 0.9rem;
+      color: var(--primary);
+      white-space: nowrap;
+    }
+
+    /* Footer */
+    .footer {
+      margin-top: auto;
+      background: #0f172a;
+      color: #cbd5e1;
+      padding: 28px 20px;
+    }
+
+    .footer-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 14px;
+      font-size: 0.84rem;
+    }
+
+    .btn-admin-trigger {
+      background: rgba(255, 255, 255, 0.08);
+      color: #e2e8f0;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      padding: 8px 14px;
+      border-radius: var(--radius-sm);
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .btn-admin-trigger:hover {
+      background: rgba(255, 255, 255, 0.16);
+    }
+
+    /* Modals (Hidden by default so nothing ever blocks clicks) */
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: rgba(15, 23, 42, 0.68);
+      backdrop-filter: blur(4px);
+      padding: 16px;
+      align-items: center;
+      justify-content: center;
+      overflow-y: auto;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-box {
+      background: #fff;
+      border-radius: var(--radius-lg);
+      width: 100%;
+      max-width: 520px;
+      padding: 24px;
+      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.35);
+      position: relative;
+      max-height: 92vh;
+      overflow-y: auto;
+    }
+
+    .modal-box.modal-wide {
+      max-width: 860px;
+    }
+
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 16px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .btn-close {
+      background: #f1f5f9;
+      border: none;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      cursor: pointer;
+    }
+
+    /* Receipt Styling */
+    .receipt-sheet {
+      border: 2px solid var(--primary);
+      border-radius: var(--radius-md);
+      padding: 20px;
+      background: #fff;
+    }
+
+    .receipt-banner {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      border-bottom: 2px solid var(--primary-light);
+      padding-bottom: 12px;
+      margin-bottom: 14px;
+      gap: 10px;
+    }
+
+    .receipt-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.88rem;
+      margin-bottom: 14px;
+    }
+
+    .receipt-table td {
+      padding: 7px 4px;
+      border-bottom: 1px solid #f1f5f9;
+    }
+
+    .receipt-table td:first-child {
+      color: var(--text-muted);
+      font-weight: 600;
+      width: 42%;
+    }
+
+    .receipt-table td:last-child {
+      font-weight: 700;
+      text-align: right;
+    }
+
+    /* Admin Panel Tabs & Table */
+    .admin-tabs {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 18px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 10px;
+      flex-wrap: wrap;
+    }
+
+    .admin-tab {
+      padding: 9px 16px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: #f8fafc;
+      font-weight: 700;
+      font-size: 0.85rem;
+      cursor: pointer;
+      color: var(--text-muted);
+    }
+
+    .admin-tab.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    .table-scroll {
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+    }
+
+    .data-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.83rem;
+      min-width: 600px;
+    }
+
+    .data-table th {
+      background: #f1f5f9;
+      text-align: left;
+      padding: 10px 12px;
+      font-weight: 700;
+      color: var(--text-muted);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .data-table td {
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    /* Toast Notification */
+    .toast {
+      position: fixed;
+      bottom: 22px;
+      right: 22px;
+      z-index: 200;
+      background: #0f172a;
+      color: #fff;
+      padding: 12px 18px;
+      border-radius: var(--radius-md);
+      font-size: 0.88rem;
+      font-weight: 600;
+      box-shadow: var(--shadow-lg);
+      transform: translateY(120%);
+      opacity: 0;
+      transition: all 0.25s ease;
+    }
+
+    .toast.show {
+      transform: translateY(0);
+      opacity: 1;
+    }
+
+    .error-text {
+      color: var(--danger);
+      font-size: 0.8rem;
+      font-weight: 600;
+      margin-top: 4px;
+      display: none;
+    }
+
+    .error-text.visible {
+      display: block;
+    }
+
+    /* Print Rules */
+    @media print {
+      body * {
+        visibility: hidden;
+      }
+      #receiptModal, #receiptModal * {
+        visibility: visible;
+      }
+      #receiptModal {
+        position: absolute;
+        inset: 0;
+        background: #fff;
+        padding: 0;
+      }
+      .no-print {
+        display: none !important;
+      }
+    }
+
+    /* Responsive Breakpoints */
+    @media (max-width: 900px) {
+      .hero-inner,
+      .main-wrap {
+        grid-template-columns: 1fr;
+      }
+      .main-wrap {
+        margin-top: 20px;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .cause-grid,
+      .form-grid-2,
+      .pay-tabs {
+        grid-template-columns: 1fr;
+      }
+      .amount-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+      .impact-grid {
+        grid-template-columns: 1fr;
+      }
+      .gateway-pill {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="navbar">
+    <div class="nav-container">
+      <a href="#top" class="brand">
+        <div class="brand-logo" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+          </svg>
+        </div>
+        <div>
+          <div class="brand-title">Carewath Society</div>
+          <div class="brand-sub">Empowering Communities, Changing Lives</div>
+        </div>
+      </a>
+
+      <div class="nav-actions">
+        <div class="gateway-pill" id="navGatewayBadge">
+          <span class="dot"></span>
+          <span id="navGatewayText">Gateway Ready</span>
+        </div>
+        <a href="#donateFormSection" class="btn-primary">Donate Now</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero & Live Campaign Goal -->
+  <section class="hero" id="top">
+    <div class="hero-inner">
+      <div>
+        <div class="hero-badge">
+          <span>Verified Non-Profit Welfare Initiative • India</span>
+        </div>
+        <h1>Every Contribution Builds Hope &amp; Dignity</h1>
+        <p>
+          Carewath Society works directly at the grassroots level to provide quality education, rural healthcare, nutrition, and disaster relief to underserved families.
+        </p>
+
+        <div class="impact-grid">
+          <div class="impact-card">
+            <span class="impact-num">48,500+</span>
+            <span class="impact-label">Lives Impacted</span>
+          </div>
+          <div class="impact-card">
+            <span class="impact-num">100%</span>
+            <span class="impact-label">Transparency</span>
+          </div>
+          <div class="impact-card">
+            <span class="impact-num">Direct</span>
+            <span class="impact-label">Field Impact</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Live Fundraising Progress Card -->
+      <div class="goal-card">
+        <div class="goal-header">
+          <span style="font-weight: 800; font-size: 0.95rem;">Annual Relief &amp; Welfare Fund</span>
+          <span class="goal-tag" id="progressPercentTag">68% Funded</span>
+        </div>
+
+        <div class="goal-amounts">
+          <div>
+            <span class="raised-val" id="raisedDisplay">₹3,42,500</span>
+            <span style="font-size: 0.8rem; color: var(--text-muted); font-weight: 600;"> raised</span>
+          </div>
+          <div class="target-val">Goal: <span id="goalDisplay">₹5,00,000</span></div>
+        </div>
+
+        <div class="progress-track">
+          <div class="progress-fill" id="progressBarFill"></div>
+        </div>
+
+        <div class="goal-meta">
+          <span id="donorCountDisplay">42 Generous Donors</span>
+          <span>Instant Official Receipt</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Main Donation Section & Live Feed -->
+  <main class="main-wrap" id="donateFormSection">
+    
+    <!-- Left Column: Interactive Donation Form -->
+    <section class="card">
+      <h2 class="section-title">Make a Secure Contribution</h2>
+      <p class="section-sub">Choose a cause, select your donation amount, and download your official receipt instantly.</p>
+
+      <form id="donationForm" novalidate>
+        <!-- Step 1: Cause Selection -->
+        <span class="step-label">1. Select Welfare Cause</span>
+        <div class="cause-grid" id="causeGrid">
+          <button type="button" class="cause-btn active" data-cause="Education for All">
+            <span class="cause-name">Education for All</span>
+            <span class="cause-desc">Books, tuition &amp; digital literacy for children</span>
+          </button>
+          <button type="button" class="cause-btn" data-cause="Healthcare & Nutrition">
+            <span class="cause-name">Healthcare &amp; Nutrition</span>
+            <span class="cause-desc">Mobile medical camps &amp; daily meal kits</span>
+          </button>
+          <button type="button" class="cause-btn" data-cause="Disaster Relief">
+            <span class="cause-name">Disaster Relief</span>
+            <span class="cause-desc">Emergency shelter, clean water &amp; aid</span>
+          </button>
+          <button type="button" class="cause-btn" data-cause="General Welfare Fund">
+            <span class="cause-name">General Welfare Fund</span>
+            <span class="cause-desc">Where urgent community support is needed</span>
+          </button>
+        </div>
+
+        <!-- Step 2: Frequency & INR Amount -->
+        <div class="freq-row">
+          <span class="step-label" style="margin-bottom: 0;">2. Contribution Amount (INR)</span>
+          <div class="freq-toggle" id="freqToggle">
+            <button type="button" class="freq-btn active" data-freq="One-Time">One-Time</button>
+            <button type="button" class="freq-btn" data-freq="Monthly">Monthly</button>
+          </div>
+        </div>
+
+        <div class="amount-grid" id="amountGrid">
+          <button type="button" class="amt-btn" data-amt="500">₹500</button>
+          <button type="button" class="amt-btn active" data-amt="1000">₹1,000</button>
+          <button type="button" class="amt-btn" data-amt="2500">₹2,500</button>
+          <button type="button" class="amt-btn" data-amt="5000">₹5,000</button>
+          <button type="button" class="amt-btn" data-amt="10000">₹10,000</button>
+        </div>
+
+        <div class="input-group">
+          <label class="input-label" for="customAmount">Or Enter Custom Amount (₹)</label>
+          <div class="prefix-wrap">
+            <span class="prefix-box">₹ INR</span>
+            <input type="number" id="customAmount" class="form-input" value="1000" min="10" step="1" placeholder="Enter amount in Rupees" />
+          </div>
+          <div class="error-text" id="errAmount">Please enter a valid amount of at least ₹10.</div>
+        </div>
+
+        <!-- Step 3: Donor Details (No PAN Card Field) -->
+        <span class="step-label" style="margin-top: 20px;">3. Donor Details</span>
+        <div class="form-grid-2">
+          <div class="input-group">
+            <label class="input-label" for="donorName">Full Name <span class="req">*</span></label>
+            <input type="text" id="donorName" class="form-input" placeholder="e.g. Aarav Sharma" required />
+            <div class="error-text" id="errName">Please enter your full name.</div>
+          </div>
+
+          <div class="input-group">
+            <label class="input-label" for="donorPhone">Phone Number <span class="req">*</span></label>
+            <div class="prefix-wrap">
+              <span class="prefix-box">+91</span>
+              <input type="tel" id="donorPhone" class="form-input" maxlength="10" placeholder="9876543210" required />
+            </div>
+            <div class="error-text" id="errPhone">Enter a valid 10-digit mobile number.</div>
+          </div>
+        </div>
+
+        <div class="form-grid-2">
+          <div class="input-group">
+            <label class="input-label" for="donorEmail">Email Address <span class="req">*</span></label>
+            <input type="email" id="donorEmail" class="form-input" placeholder="aarav@example.com" required />
+            <div class="error-text" id="errEmail">Please enter a valid email address.</div>
+          </div>
+
+          <div class="input-group">
+            <label class="input-label" for="donorCity">City / Message (Optional)</label>
+            <input type="text" id="donorCity" class="form-input" placeholder="e.g. Kota, Rajasthan" />
+          </div>
+        </div>
+
+        <!-- Step 4: Payment Mode -->
+        <span class="step-label" style="margin-top: 14px;">4. Select Payment Method</span>
+        <div class="pay-tabs" id="payTabs">
+          <button type="button" class="pay-tab-btn active" data-paymode="gateway">
+            <span class="pay-tab-title">Payment Gateway (API Key)</span>
+            <span class="pay-tab-sub">Cards, NetBanking, Wallets &amp; UPI</span>
+          </button>
+          <button type="button" class="pay-tab-btn" data-paymode="upi">
+            <span class="pay-tab-title">Direct UPI / QR Transfer</span>
+            <span class="pay-tab-sub">GPay, PhonePe, Paytm Scan &amp; Pay</span>
+          </button>
+        </div>
+
+        <!-- Panel A: Gateway Info -->
+        <div class="pay-panel" id="panelGateway">
+          <div style="display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap;">
+            <div>
+              <div style="font-weight: 700; font-size: 0.9rem; color: var(--primary);">256-Bit Encrypted Payment Gateway</div>
+              <div style="font-size: 0.8rem; color: var(--text-muted);" id="gatewayModeDesc">
+                Instant online checkout powered by Carewath Society Payment Gateway.
+              </div>
+            </div>
+            <span style="background: #dcfce7; color: #166534; font-size: 0.75rem; font-weight: 800; padding: 5px 10px; border-radius: 6px;">
+              SSL SECURED
+            </span>
+          </div>
+        </div>
+
+        <!-- Panel B: Direct UPI / QR -->
+        <div class="pay-panel" id="panelUpi" style="display: none;">
+          <div class="upi-box">
+            <!-- Inline SVG QR Graphic -->
+            <svg width="96" height="96" viewBox="0 0 100 100" style="background: #fff; border: 1px solid var(--border); border-radius: 10px; padding: 6px; flex-shrink: 0;">
+              <rect x="8" y="8" width="26" height="26" fill="none" stroke="#065f46" stroke-width="5"/>
+              <rect x="15" y="15" width="12" height="12" fill="#065f46"/>
+              <rect x="66" y="8" width="26" height="26" fill="none" stroke="#065f46" stroke-width="5"/>
+              <rect x="73" y="15" width="12" height="12" fill="#065f46"/>
+              <rect x="8" y="66" width="26" height="26" fill="none" stroke="#065f46" stroke-width="5"/>
+              <rect x="15" y="73" width="12" height="12" fill="#065f46"/>
+              <rect x="42" y="12" width="8" height="8" fill="#0f172a"/>
+              <rect x="52" y="22" width="8" height="14" fill="#0f172a"/>
+              <rect x="42" y="42" width="16" height="16" fill="#d97706"/>
+              <rect x="12" y="44" width="14" height="8" fill="#0f172a"/>
+              <rect x="66" y="44" width="10" height="14" fill="#0f172a"/>
+              <rect x="82" y="52" width="10" height="10" fill="#0f172a"/>
+              <rect x="44" y="68" width="12" height="8" fill="#0f172a"/>
+              <rect x="64" y="70" width="12" height="20" fill="#0f172a"/>
+              <rect x="80" y="78" width="12" height="12" fill="#065f46"/>
+            </svg>
+
+            <div style="flex: 1; min-width: 200px;">
+              <div style="font-size: 0.8rem; font-weight: 700; color: var(--text-muted);">Official Carewath Society UPI ID:</div>
+              <div class="upi-id-row">
+                <span style="font-family: monospace; font-weight: 800; font-size: 0.95rem; color: var(--primary);" id="displayUpiId">carewathsociety@upi</span>
+                <button type="button" class="btn-secondary" id="copyUpiBtn" style="margin-left: auto;">Copy</button>
+              </div>
+              <div style="font-size: 0.76rem; color: var(--text-muted); margin-top: 6px;">
+                Scan QR or pay to the UPI ID above, then enter your 12-digit UTR / Ref No. below.
+              </div>
+            </div>
+          </div>
+
+          <div class="input-group" style="margin-bottom: 0;">
+            <label class="input-label" for="upiUtrInput">UPI Transaction / UTR Reference Number <span class="req">*</span></label>
+            <input type="text" id="upiUtrInput" class="form-input" placeholder="e.g. 432918475612" />
+            <div class="error-text" id="errUtr">Please enter your UPI Transaction / UTR Reference ID.</div>
+          </div>
+        </div>
+
+        <button type="submit" class="btn-primary btn-submit-donate" id="submitDonateBtn">
+          Donate ₹1,000 Securely
+        </button>
+      </form>
+    </section>
+
+    <!-- Right Column: Live Summary & Recent Supporters -->
+    <aside class="sidebar-stack">
+      <div class="card">
+        <h3 class="section-title">Contribution Summary</h3>
+        <p class="section-sub" style="margin-bottom: 12px;">Real-time breakdown of your gift</p>
+
+        <div class="summary-row">
+          <span style="color: var(--text-muted);">Organization</span>
+          <span style="font-weight: 700;">Carewath Society</span>
+        </div>
+        <div class="summary-row">
+          <span style="color: var(--text-muted);">Selected Cause</span>
+          <span style="font-weight: 700;" id="sumCause">Education for All</span>
+        </div>
+        <div class="summary-row">
+          <span style="color: var(--text-muted);">Frequency</span>
+          <span style="font-weight: 700;" id="sumFreq">One-Time</span>
+        </div>
+        <div class="summary-row">
+          <span style="color: var(--text-muted);">Payment Mode</span>
+          <span style="font-weight: 700;" id="sumMode">Payment Gateway</span>
+        </div>
+
+        <div class="summary-total">
+          <span>Total Contribution</span>
+          <span id="sumTotal">₹1,000</span>
+        </div>
+      </div>
+
+      <div class="card">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px;">
+          <h3 class="section-title" style="margin-bottom: 0;">Recent Supporters</h3>
+          <span style="font-size: 0.74rem; font-weight: 700; color: var(--primary); background: var(--primary-light); padding: 3px 9px; border-radius: 999px;">Live Feed</span>
+        </div>
+        <div class="donor-list" id="recentDonorsList"></div>
+      </div>
+    </aside>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="footer-inner">
+      <div>
+        <strong style="color: #fff;">Carewath Society</strong> — Registered Non-Profit Welfare Organization. All donations are utilized transparently for community welfare.
+      </div>
+      <button type="button" class="btn-admin-trigger" id="openAdminPinBtn">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+          <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/>
+          <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+        </svg>
+        <span>Admin</span>
+      </button>
+    </div>
+  </footer>
+
+  <!-- Modal 1: Built-in Gateway Checkout Simulation (Used when API key is not set or in sandbox) -->
+  <div class="modal-backdrop" id="gatewaySimModal">
+    <div class="modal-box" style="max-width: 420px;">
+      <div class="modal-header" style="background: var(--primary); color: #fff; margin: -24px -24px 18px; padding: 18px 24px; border-radius: 18px 18px 0 0; border-bottom: none;">
+        <div>
+          <div style="font-size: 0.75rem; opacity: 0.85; font-weight: 600;">CAREWATH SOCIETY PAY</div>
+          <div style="font-size: 1.2rem; font-weight: 800;" id="simGatewayAmt">₹1,000</div>
+        </div>
+        <button type="button" class="btn-close" id="closeSimModalBtn" style="background: rgba(255,255,255,0.2); color: #fff;">✕</button>
+      </div>
+
+      <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 14px;">
+        Select a simulated payment instrument to complete your test transaction for <strong id="simDonorName">Donor</strong>:
+      </p>
+
+      <div style="display: flex; flex-direction: column; gap: 8px; margin-bottom: 18px;">
+        <label style="display: flex; align-items: center; gap: 10px; padding: 11px; border: 1.5px solid var(--border); border-radius: 10px; cursor: pointer;">
+          <input type="radio" name="simMethod" value="UPI Instant" checked />
+          <span style="font-weight: 700; font-size: 0.9rem;">UPI (GPay / PhonePe / Paytm)</span>
+        </label>
+        <label style="display: flex; align-items: center; gap: 10px; padding: 11px; border: 1.5px solid var(--border); border-radius: 10px; cursor: pointer;">
+          <input type="radio" name="simMethod" value="Debit / Credit Card" />
+          <span style="font-weight: 700; font-size: 0.9rem;">Credit / Debit Card</span>
+        </label>
+        <label style="display: flex; align-items: center; gap: 10px; padding: 11px; border: 1.5px solid var(--border); border-radius: 10px; cursor: pointer;">
+          <input type="radio" name="simMethod" value="NetBanking" />
+          <span style="font-weight: 700; font-size: 0.9rem;">NetBanking (All Indian Banks)</span>
+        </label>
+      </div>
+
+      <button type="button" class="btn-primary" id="confirmSimPayBtn" style="width: 100%; padding: 13px; font-size: 0.98rem;">
+        Authorize &amp; Pay Now
+      </button>
+    </div>
+  </div>
+
+  <!-- Modal 2: Official Donation Receipt (No PAN Details) -->
+  <div class="modal-backdrop" id="receiptModal">
+    <div class="modal-box">
+      <div class="modal-header no-print">
+        <span style="font-weight: 800; color: var(--primary); font-size: 1.05rem;">Donation Confirmed</span>
+        <button type="button" class="btn-close" id="closeReceiptBtn">✕</button>
+      </div>
+
+      <div class="receipt-sheet">
+        <div class="receipt-banner">
+          <div>
+            <div style="font-weight: 800; font-size: 1.15rem; color: var(--primary);">Carewath Society</div>
+            <div style="font-size: 0.76rem; color: var(--text-muted);">Official Contribution Receipt</div>
+          </div>
+          <div style="text-align: right;">
+            <div style="font-size: 0.72rem; color: var(--text-muted);">RECEIPT NO.</div>
+            <div style="font-family: monospace; font-weight: 800; font-size: 0.88rem; color: var(--text-main);" id="recId">CWS-2026-1001</div>
+          </div>
+        </div>
+
+        <table class="receipt-table">
+          <tr>
+            <td>Date &amp; Time</td>
+            <td id="recDate">-</td>
+          </tr>
+          <tr>
+            <td>Donor Name</td>
+            <td id="recName">-</td>
+          </tr>
+          <tr>
+            <td>Phone Number</td>
+            <td id="recPhone">-</td>
+          </tr>
+          <tr>
+            <td>Email Address</td>
+            <td id="recEmail">-</td>
+          </tr>
+          <tr>
+            <td>Welfare Cause</td>
+            <td id="recCause">-</td>
+          </tr>
+          <tr>
+            <td>Payment Mode</td>
+            <td id="recMode">-</td>
+          </tr>
+          <tr>
+            <td>Transaction Ref</td>
+            <td id="recRef" style="font-family: monospace;">-</td>
+          </tr>
+          <tr style="background: var(--primary-light);">
+            <td style="color: var(--primary); font-weight: 800;">Amount Received</td>
+            <td style="color: var(--primary); font-size: 1.1rem; font-weight: 800;" id="recAmount">₹0</td>
+          </tr>
+        </table>
+
+        <div style="font-size: 0.75rem; color: var(--text-muted); text-align: center;">
+          Thank you for your generous support towards Carewath Society. This is a system-generated official receipt.
+        </div>
+      </div>
+
+      <div class="no-print" style="display: flex; gap: 10px; margin-top: 16px;">
+        <button type="button" class="btn-primary" id="printReceiptBtn" style="flex: 1;">Print / Save Receipt</button>
+        <button type="button" class="btn-secondary" id="doneReceiptBtn">Done</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal 3: Admin PIN Login -->
+  <div class="modal-backdrop" id="adminPinModal">
+    <div class="modal-box" style="max-width: 380px;">
+      <div class="modal-header">
+        <span style="font-weight: 800; font-size: 1.05rem;">Admin Security Verification</span>
+        <button type="button" class="btn-close" id="closePinModalBtn">✕</button>
+      </div>
+
+      <form id="adminPinForm">
+        <div class="input-group">
+          <label class="input-label" for="adminPinInput">Enter Admin PIN (Default: 1234)</label>
+          <input type="password" id="adminPinInput" class="form-input" maxlength="8" placeholder="••••" required />
+          <div class="error-text" id="errAdminPin">Incorrect Admin PIN. Please try again.</div>
+        </div>
+        <button type="submit" class="btn-primary" style="width: 100%;">Unlock Admin Panel</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal 4: Full Admin Dashboard -->
+  <div class="modal-backdrop" id="adminDashboardModal">
+    <div class="modal-box modal-wide">
+      <div class="modal-header">
+        <div>
+          <div style="font-weight: 800; font-size: 1.15rem; color: var(--primary);">Carewath Society — Admin Control Panel</div>
+          <div style="font-size: 0.78rem; color: var(--text-muted);">Manage donations ledger, payment gateway API keys, and NGO settings</div>
+        </div>
+        <button type="button" class="btn-close" id="closeAdminDashBtn">✕</button>
+      </div>
+
+      <div class="admin-tabs" id="adminTabs">
+        <button type="button" class="admin-tab active" data-admintab="ledger">Donations Ledger</button>
+        <button type="button" class="admin-tab" data-admintab="settings">Gateway &amp; NGO Settings</button>
+      </div>
+
+      <!-- Tab 1: Donations Ledger -->
+      <div id="adminTabLedger">
+        <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 14px;">
+          <div style="background: var(--primary-light); border: 1px solid var(--primary-border); padding: 8px 14px; border-radius: 10px; font-size: 0.88rem; font-weight: 700; color: var(--primary);">
+            Total Collected: <span id="adminTotalCollected">₹0</span> (<span id="adminTotalCount">0</span> Donations)
+          </div>
+
+          <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+            <input type="text" id="adminSearchInput" class="form-input" style="width: 220px; padding: 8px 12px; font-size: 0.85rem;" placeholder="Search donor, receipt, city..." />
+            <button type="button" class="btn-primary" id="exportCsvBtn" style="padding: 8px 14px; font-size: 0.82rem;">Export CSV</button>
+          </div>
+        </div>
+
+        <div class="table-scroll">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Receipt ID</th>
+                <th>Date</th>
+                <th>Donor</th>
+                <th>Phone &amp; Email</th>
+                <th>Cause</th>
+                <th>Amount</th>
+                <th>Mode / Ref</th>
+              </tr>
+            </thead>
+            <tbody id="adminLedgerBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Tab 2: Gateway & NGO Settings -->
+      <div id="adminTabSettings" style="display: none;">
+        <form id="adminSettingsForm">
+          <div class="input-group">
+            <label class="input-label" for="cfgGatewayKey">Payment Gateway API Key ID (Razorpay Key ID e.g. rzp_test_... or rzp_live_...)</label>
+            <input type="text" id="cfgGatewayKey" class="form-input" placeholder="rzp_live_XXXXXXXXXXXXXX" />
+            <div style="font-size: 0.76rem; color: var(--text-muted); margin-top: 4px;">
+              Security Note: Only enter your public Key ID here. Keep your Key Secret on your backend webhook server. Leave blank to use the built-in test gateway simulator.
+            </div>
+          </div>
+
+          <div class="input-group">
+            <label class="input-label" for="cfgWebhookNote">Gateway Webhook / Merchant Note (Optional)</label>
+            <input type="text" id="cfgWebhookNote" class="form-input" placeholder="e.g. Verified Merchant Account - Carewath Society" />
+          </div>
+
+          <div class="form-grid-2">
+            <div class="input-group">
+              <label class="input-label" for="cfgUpiId">NGO Direct UPI ID</label>
+              <input type="text" id="cfgUpiId" class="form-input" placeholder="carewathsociety@upi" required />
+            </div>
+
+            <div class="input-group">
+              <label class="input-label" for="cfgGoalAmount">Fundraising Target Goal (₹ INR)</label>
+              <input type="number" id="cfgGoalAmount" class="form-input" min="1000" step="500" required />
+            </div>
+          </div>
+
+          <div class="input-group" style="max-width: 260px;">
+            <label class="input-label" for="cfgAdminPin">Change Admin PIN</label>
+            <input type="text" id="cfgAdminPin" class="form-input" maxlength="8" required />
+          </div>
+
+          <button type="submit" class="btn-primary">Save Settings</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toastMsg">Saved!</div>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      const STORAGE_DONATIONS = "carewath_donations_v2";
+      const STORAGE_SETTINGS = "carewath_settings_v2";
+
+      const defaultSettings = {
+        gatewayKey: "",
+        webhookNote: "Verified Merchant Account - Carewath Society",
+        upiId: "carewathsociety@upi",
+        goalAmount: 500000,
+        adminPin: "1234"
+      };
+
+      const sampleDonations = [
+        {
+          id: "CWS-2026-8412",
+          date: "01 Dec 2026, 11:20 AM",
+          name: "Dr. Meenakshi Verma",
+          phone: "+91 9829045120",
+          email: "meenakshi.v@example.com",
+          city: "Jaipur, Rajasthan",
+          cause: "Healthcare & Nutrition",
+          frequency: "One-Time",
+          amount: 125000,
+          mode: "Payment Gateway",
+          ref: "pay_Rzp9812401"
+        },
+        {
+          id: "CWS-2026-8413",
+          date: "01 Dec 2026, 04:45 PM",
+          name: "Raghavendra Singh",
+          phone: "+91 9414088211",
+          email: "raghav.singh@example.com",
+          city: "Kota, Rajasthan",
+          cause: "Education for All",
+          frequency: "Monthly",
+          amount: 110000,
+          mode: "Payment Gateway",
+          ref: "pay_Rzp9812789"
+        },
+        {
+          id: "CWS-2026-8414",
+          date: "02 Dec 2026, 10:15 AM",
+          name: "Ananya Deshmukh",
+          phone: "+91 9811223344",
+          email: "ananya.d@example.com",
+          city: "Pune, Maharashtra",
+          cause: "Disaster Relief",
+          frequency: "One-Time",
+          amount: 65000,
+          mode: "Direct UPI",
+          ref: "432819044120"
+        },
+        {
+          id: "CWS-2026-8415",
+          date: "02 Dec 2026, 03:10 PM",
+          name: "Vikramaditya Joshi",
+          phone: "+91 9928176543",
+          email: "v.joshi@example.com",
+          city: "Udaipur, Rajasthan",
+          cause: "General Welfare Fund",
+          frequency: "One-Time",
+          amount: 42500,
+          mode: "Payment Gateway",
+          ref: "pay_Rzp9813199"
+        }
+      ];
+
+      // State
+      let settings = loadSettings();
+      let donations = loadDonations();
+      let selectedCause = "Education for All";
+      let selectedFrequency = "One-Time";
+      let selectedAmount = 1000;
+      let selectedPayMode = "gateway";
+      let pendingDonation = null;
+
+      // Helpers
+      function loadSettings() {
+        try {
+          const raw = localStorage.getItem(STORAGE_SETTINGS);
+          return raw ? Object.assign({}, defaultSettings, JSON.parse(raw)) : Object.assign({}, defaultSettings);
+        } catch (e) {
+          return Object.assign({}, defaultSettings);
+        }
+      }
+
+      function saveSettings(obj) {
+        settings = obj;
+        try {
+          localStorage.setItem(STORAGE_SETTINGS, JSON.stringify(settings));
+        } catch (e) {}
+      }
+
+      function loadDonations() {
+        try {
+          const raw = localStorage.getItem(STORAGE_DONATIONS);
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            if (Array.isArray(parsed) && parsed.length > 0) return parsed;
+          }
+        } catch (e) {}
+        try {
+          localStorage.setItem(STORAGE_DONATIONS, JSON.stringify(sampleDonations));
+        } catch (e) {}
+        return sampleDonations.slice();
+      }
+
+      function saveDonations(list) {
+        donations = list;
+        try {
+          localStorage.setItem(STORAGE_DONATIONS, JSON.stringify(donations));
+        } catch (e) {}
+      }
+
+      function formatINR(num) {
+        return "₹" + Number(num || 0).toLocaleString("en-IN");
+      }
+
+      function showToast(msg) {
+        const toast = document.getElementById("toastMsg");
+        toast.textContent = msg;
+        toast.classList.add("show");
+        setTimeout(() => toast.classList.remove("show"), 3000);
+      }
+
+      // Render UI Updates
+      function updateAllUI() {
+        // Goal & Progress
+        const totalRaised = donations.reduce((sum, d) => sum + Number(d.amount || 0), 0);
+        const goal = Math.max(1000, Number(settings.goalAmount) || 500000);
+        const pct = Math.min(100, Math.round((totalRaised / goal) * 100));
+
+        document.getElementById("raisedDisplay").textContent = formatINR(totalRaised);
+        document.getElementById("goalDisplay").textContent = formatINR(goal);
+        document.getElementById("progressPercentTag").textContent = pct + "% Funded";
+        document.getElementById("progressBarFill").style.width = pct + "%";
+        document.getElementById("donorCountDisplay").textContent = (38 + donations.length) + " Generous Donors";
+
+        // Gateway Status & UPI ID
+        const hasKey = settings.gatewayKey && settings.gatewayKey.trim().length > 5;
+        document.getElementById("navGatewayText").textContent = hasKey ? "Live Gateway Active" : "Gateway Ready (Test Mode)";
+        document.getElementById("gatewayModeDesc").textContent = hasKey
+          ? "Connected to Carewath Society Payment Gateway (" + settings.gatewayKey.slice(0, 10) + "...)"
+          : "Instant online checkout (Add Razorpay Key ID in Admin Panel for live gateway).";
+        document.getElementById("displayUpiId").textContent = settings.upiId || "carewathsociety@upi";
+
+        // Summary Box
+        document.getElementById("sumCause").textContent = selectedCause;
+        document.getElementById("sumFreq").textContent = selectedFrequency;
+        document.getElementById("sumMode").textContent = selectedPayMode === "gateway" ? "Payment Gateway" : "Direct UPI / QR";
+        document.getElementById("sumTotal").textContent = formatINR(selectedAmount);
+        document.getElementById("submitDonateBtn").textContent = "Donate " + formatINR(selectedAmount) + " Securely";
+
+        // Recent Donors Feed
+        const listEl = document.getElementById("recentDonorsList");
+        listEl.innerHTML = "";
+        donations.slice(0, 8).forEach(function (d) {
+          const initials = d.name
+            .split(" ")
+            .map((p) => p[0])
+            .join("")
+            .slice(0, 2)
+            .toUpperCase();
+          const item = document.createElement("div");
+          item.className = "donor-item";
+          item.innerHTML =
+            '<div class="donor-avatar">' + initials + '</div>' +
+            '<div class="donor-info">' +
+              '<div class="donor-name">' + escapeHtml(d.name) + '</div>' +
+              '<div class="donor-meta">' + escapeHtml(d.cause) + (d.city ? " • " + escapeHtml(d.city) : "") + '</div>' +
+            '</div>' +
+            '<div class="donor-amt">' + formatINR(d.amount) + '</div>';
+          listEl.appendChild(item);
+        });
+      }
+
+      function escapeHtml(str) {
+        return String(str || "")
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;");
+      }
+
+      // 1. Cause Selection
+      document.getElementById("causeGrid").addEventListener("click", function (e) {
+        const btn = e.target.closest(".cause-btn");
+        if (!btn) return;
+        document.querySelectorAll("#causeGrid .cause-btn").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        selectedCause = btn.getAttribute("data-cause");
+        updateAllUI();
+      });
+
+      // 2. Frequency Selection
+      document.getElementById("freqToggle").addEventListener("click", function (e) {
+        const btn = e.target.closest(".freq-btn");
+        if (!btn) return;
+        document.querySelectorAll("#freqToggle .freq-btn").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        selectedFrequency = btn.getAttribute("data-freq");
+        updateAllUI();
+      });
+
+      // 3. Preset Amount Buttons
+      const customAmountInput = document.getElementById("customAmount");
+      document.getElementById("amountGrid").addEventListener("click", function (e) {
+        const btn = e.target.closest(".amt-btn");
+        if (!btn) return;
+        document.querySelectorAll("#amountGrid .amt-btn").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        selectedAmount = Number(btn.getAttribute("data-amt"));
+        customAmountInput.value = selectedAmount;
+        document.getElementById("errAmount").classList.remove("visible");
+        updateAllUI();
+      });
+
+      customAmountInput.addEventListener("input", function () {
+        document.querySelectorAll("#amountGrid .amt-btn").forEach((b) => b.classList.remove("active"));
+        selectedAmount = Math.max(0, Number(this.value) || 0);
+        updateAllUI();
+      });
+
+      // 4. Payment Method Tabs
+      document.getElementById("payTabs").addEventListener("click", function (e) {
+        const btn = e.target.closest(".pay-tab-btn");
+        if (!btn) return;
+        document.querySelectorAll("#payTabs .pay-tab-btn").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        selectedPayMode = btn.getAttribute("data-paymode");
+
+        if (selectedPayMode === "gateway") {
+          document.getElementById("panelGateway").style.display = "block";
+          document.getElementById("panelUpi").style.display = "none";
+        } else {
+          document.getElementById("panelGateway").style.display = "none";
+          document.getElementById("panelUpi").style.display = "block";
+        }
+        updateAllUI();
+      });
+
+      // Copy UPI ID
+      document.getElementById("copyUpiBtn").addEventListener("click", function () {
+        const upi = settings.upiId || "carewathsociety@upi";
+        const temp = document.createElement("textarea");
+        temp.value = upi;
+        document.body.appendChild(temp);
+        temp.select();
+        try {
+          document.execCommand("copy");
+          showToast("UPI ID copied: " + upi);
+        } catch (e) {
+          showToast("UPI ID: " + upi);
+        }
+        document.body.removeChild(temp);
+      });
+
+      // Form Submission & Validation
+      document.getElementById("donationForm").addEventListener("submit", function (e) {
+        e.preventDefault();
+
+        const amountVal = Number(customAmountInput.value);
+        const nameVal = document.getElementById("donorName").value.trim();
+        const phoneVal = document.getElementById("donorPhone").value.replace(/\D/g, "");
+        const emailVal = document.getElementById("donorEmail").value.trim();
+        const cityVal = document.getElementById("donorCity").value.trim();
+        const utrVal = document.getElementById("upiUtrInput").value.trim();
+
+        let valid = true;
+
+        if (!amountVal || amountVal < 10) {
+          document.getElementById("errAmount").classList.add("visible");
+          valid = false;
+        } else {
+          document.getElementById("errAmount").classList.remove("visible");
+        }
+
+        if (nameVal.length < 2) {
+          document.getElementById("errName").classList.add("visible");
+          valid = false;
+        } else {
+          document.getElementById("errName").classList.remove("visible");
+        }
+
+        if (phoneVal.length !== 10) {
+          document.getElementById("errPhone").classList.add("visible");
+          valid = false;
+        } else {
+          document.getElementById("errPhone").classList.remove("visible");
+        }
+
+        if (!emailVal.includes("@") || !emailVal.includes(".")) {
+          document.getElementById("errEmail").classList.add("visible");
+          valid = false;
+        } else {
+          document.getElementById("errEmail").classList.remove("visible");
+        }
+
+        if (selectedPayMode === "upi" && utrVal.length < 6) {
+          document.getElementById("errUtr").classList.add("visible");
+          valid = false;
+        } else {
+          document.getElementById("errUtr").classList.remove("visible");
+        }
+
+        if (!valid) {
+          showToast("Please complete all required fields.");
+          return;
+        }
+
+        pendingDonation = {
+          id: "CWS-2026-" + Math.floor(1000 + Math.random() * 9000),
+          date: new Date().toLocaleString("en-IN", {
+            day: "2-digit",
+            month: "short",
+            year: "numeric",
+            hour: "2-digit",
+            minute: "2-digit"
+          }),
+          name: nameVal,
+          phone: "+91 " + phoneVal,
+          email: emailVal,
+          city: cityVal,
+          cause: selectedCause,
+          frequency: selectedFrequency,
+          amount: amountVal,
+          mode: selectedPayMode === "gateway" ? "Payment Gateway" : "Direct UPI",
+          ref: selectedPayMode === "upi" ? utrVal : "pay_CWS" + Math.floor(100000 + Math.random() * 900000)
+        };
+
+        if (selectedPayMode === "upi") {
+          finalizeDonation(pendingDonation);
+          return;
+        }
+
+        // Gateway mode: attempt dynamic Razorpay script if API Key is configured, else open built-in Gateway Simulator
+        const key = (settings.gatewayKey || "").trim();
+        if (key.startsWith("rzp_")) {
+          launchRazorpayCheckout(key, pendingDonation);
+        } else {
+          openSimGatewayModal(pendingDonation);
+        }
+      });
+
+      function launchRazorpayCheckout(apiKey, donation) {
+        function openRzp() {
+          try {
+            const options = {
+              key: apiKey,
+              amount: donation.amount * 100,
+              currency: "INR",
+              name: "Carewath Society",
+              description: donation.cause + " (" + donation.frequency + ")",
+              prefill: {
+                name: donation.name,
+                email: donation.email,
+                contact: donation.phone.replace(/\s+/g, "")
+              },
+              theme: { color: "#065f46" },
+              handler: function (response) {
+                donation.ref = response.razorpay_payment_id || donation.ref;
+                finalizeDonation(donation);
+              }
+            };
+            const rzp = new window.Razorpay(options);
+            rzp.open();
+          } catch (err) {
+            openSimGatewayModal(donation);
+          }
+        }
+
+        if (window.Razorpay) {
+          openRzp();
+          return;
+        }
+
+        const script = document.createElement("script");
+        script.src = "https://checkout.razorpay.com/v1/checkout.js";
+        script.onload = openRzp;
+        script.onerror = function () {
+          showToast("Opening built-in gateway checkout...");
+          openSimGatewayModal(donation);
+        };
+        document.body.appendChild(script);
+      }
+
+      // Built-in Gateway Simulation Modal
+      const simModal = document.getElementById("gatewaySimModal");
+      function openSimGatewayModal(donation) {
+        document.getElementById("simGatewayAmt").textContent = formatINR(donation.amount);
+        document.getElementById("simDonorName").textContent = donation.name;
+        simModal.classList.add("open");
+      }
+
+      document.getElementById("closeSimModalBtn").addEventListener("click", function () {
+        simModal.classList.remove("open");
+      });
+
+      document.getElementById("confirmSimPayBtn").addEventListener("click", function () {
+        if (!pendingDonation) return;
+        const chosen = document.querySelector('input[name="simMethod"]:checked');
+        pendingDonation.mode = "Gateway (" + (chosen ? chosen.value : "Online") + ")";
+        simModal.classList.remove("open");
+        finalizeDonation(pendingDonation);
+      });
+
+      // Finalize Donation & Open Receipt
+      function finalizeDonation(record) {
+        const updated = [record].concat(donations);
+        saveDonations(updated);
+        updateAllUI();
+
+        // Populate Receipt
+        document.getElementById("recId").textContent = record.id;
+        document.getElementById("recDate").textContent = record.date;
+        document.getElementById("recName").textContent = record.name;
+        document.getElementById("recPhone").textContent = record.phone;
+        document.getElementById("recEmail").textContent = record.email;
+        document.getElementById("recCause").textContent = record.cause + " (" + record.frequency + ")";
+        document.getElementById("recMode").textContent = record.mode;
+        document.getElementById("recRef").textContent = record.ref;
+        document.getElementById("recAmount").textContent = formatINR(record.amount);
+
+        document.getElementById("receiptModal").classList.add("open");
+        document.getElementById("donationForm").reset();
+        customAmountInput.value = 1000;
+        selectedAmount = 1000;
+        document.querySelectorAll("#amountGrid .amt-btn").forEach((b) => {
+          b.classList.toggle("active", b.getAttribute("data-amt") === "1000");
+        });
+        updateAllUI();
+      }
+
+      // Receipt Modal Buttons
+      document.getElementById("closeReceiptBtn").addEventListener("click", () => {
+        document.getElementById("receiptModal").classList.remove("open");
+      });
+      document.getElementById("doneReceiptBtn").addEventListener("click", () => {
+        document.getElementById("receiptModal").classList.remove("open");
+      });
+      document.getElementById("printReceiptBtn").addEventListener("click", () => {
+        window.print();
+      });
+
+      // Admin PIN & Dashboard
+      const pinModal = document.getElementById("adminPinModal");
+      const dashModal = document.getElementById("adminDashboardModal");
+
+      document.getElementById("openAdminPinBtn").addEventListener("click", function () {
+        document.getElementById("adminPinInput").value = "";
+        document.getElementById("errAdminPin").classList.remove("visible");
+        pinModal.classList.add("open");
+        setTimeout(() => document.getElementById("adminPinInput").focus(), 50);
+      });
+
+      document.getElementById("closePinModalBtn").addEventListener("click", () => {
+        pinModal.classList.remove("open");
+      });
+
+      document.getElementById("adminPinForm").addEventListener("submit", function (e) {
+        e.preventDefault();
+        const entered = document.getElementById("adminPinInput").value.trim();
+        if (entered === String(settings.adminPin || "1234")) {
+          pinModal.classList.remove("open");
+          openAdminDashboard();
+        } else {
+          document.getElementById("errAdminPin").classList.add("visible");
+        }
+      });
+
+      function openAdminDashboard() {
+        renderAdminLedger("");
+        document.getElementById("cfgGatewayKey").value = settings.gatewayKey || "";
+        document.getElementById("cfgWebhookNote").value = settings.webhookNote || "";
+        document.getElementById("cfgUpiId").value = settings.upiId || "carewathsociety@upi";
+        document.getElementById("cfgGoalAmount").value = settings.goalAmount || 500000;
+        document.getElementById("cfgAdminPin").value = settings.adminPin || "1234";
+        dashModal.classList.add("open");
+      }
+
+      document.getElementById("closeAdminDashBtn").addEventListener("click", () => {
+        dashModal.classList.remove("open");
+      });
+
+      // Admin Tabs Switch
+      document.getElementById("adminTabs").addEventListener("click", function (e) {
+        const btn = e.target.closest(".admin-tab");
+        if (!btn) return;
+        document.querySelectorAll("#adminTabs .admin-tab").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        const tab = btn.getAttribute("data-admintab");
+        document.getElementById("adminTabLedger").style.display = tab === "ledger" ? "block" : "none";
+        document.getElementById("adminTabSettings").style.display = tab === "settings" ? "block" : "none";
+      });
+
+      // Render Admin Ledger
+      function renderAdminLedger(query) {
+        const q = (query || "").toLowerCase();
+        const filtered = donations.filter(
+          (d) =>
+            d.name.toLowerCase().includes(q) ||
+            d.id.toLowerCase().includes(q) ||
+            d.cause.toLowerCase().includes(q) ||
+            (d.city || "").toLowerCase().includes(q)
+        );
+
+        const total = filtered.reduce((s, d) => s + Number(d.amount || 0), 0);
+        document.getElementById("adminTotalCollected").textContent = formatINR(total);
+        document.getElementById("adminTotalCount").textContent = filtered.length;
+
+        const tbody = document.getElementById("adminLedgerBody");
+        tbody.innerHTML = "";
+        filtered.forEach(function (d) {
+          const tr = document.createElement("tr");
+          tr.innerHTML =
+            '<td style="font-family:monospace;font-weight:700;">' + escapeHtml(d.id) + "</td>" +
+            "<td>" + escapeHtml(d.date) + "</td>" +
+            "<td><strong>" + escapeHtml(d.name) + "</strong><div style='font-size:0.75rem;color:#64748b;'>" + escapeHtml(d.city || "-") + "</div></td>" +
+            "<td>" + escapeHtml(d.phone) + "<div style='font-size:0.75rem;color:#64748b;'>" + escapeHtml(d.email) + "</div></td>" +
+            "<td>" + escapeHtml(d.cause) + " (" + escapeHtml(d.frequency) + ")</td>" +
+            "<td style='font-weight:800;color:#065f46;'>" + formatINR(d.amount) + "</td>" +
+            "<td style='font-family:monospace;font-size:0.78rem;'>" + escapeHtml(d.mode) + "<br/>" + escapeHtml(d.ref) + "</td>";
+          tbody.appendChild(tr);
+        });
+      }
+
+      document.getElementById("adminSearchInput").addEventListener("input", function () {
+        renderAdminLedger(this.value);
+      });
+
+      // Export CSV (No PAN Column)
+      document.getElementById("exportCsvBtn").addEventListener("click", function () {
+        const headers = ["Receipt ID", "Date", "Donor Name", "Phone", "Email", "City", "Cause", "Frequency", "Amount INR", "Payment Mode", "Reference ID"];
+        const rows = donations.map((d) => [
+          d.id,
+          d.date,
+          d.name,
+          d.phone,
+          d.email,
+          d.city || "",
+          d.cause,
+          d.frequency,
+          d.amount,
+          d.mode,
+          d.ref
+        ]);
+        const csvContent =
+          "data:text/csv;charset=utf-8," +
+          [headers].concat(rows).map((r) => r.map((v) => '"' + String(v).replace(/"/g, '""') + '"').join(",")).join("\n");
+        const encodedUri = encodeURI(csvContent);
+        const link = document.createElement("a");
+        link.setAttribute("href", encodedUri);
+        link.setAttribute("download", "carewath_society_donations.csv");
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+        showToast("Donations CSV exported!");
+      });
+
+      // Save Admin Settings
+      document.getElementById("adminSettingsForm").addEventListener("submit", function (e) {
+        e.preventDefault();
+        const newPin = document.getElementById("cfgAdminPin").value.trim();
+        if (newPin.length < 4) {
+          showToast("Admin PIN must be at least 4 digits.");
+          return;
+        }
+        saveSettings({
+          gatewayKey: document.getElementById("cfgGatewayKey").value.trim(),
+          webhookNote: document.getElementById("cfgWebhookNote").value.trim(),
+          upiId: document.getElementById("cfgUpiId").value.trim() || "carewathsociety@upi",
+          goalAmount: Math.max(1000, Number(document.getElementById("cfgGoalAmount").value) || 500000),
+          adminPin: newPin
+        });
+        updateAllUI();
+        showToast("Gateway & NGO settings saved!");
+      });
+
+      // Initial Render
+      updateAllUI();
+    });
+  </script>
+</body>
+</html>
